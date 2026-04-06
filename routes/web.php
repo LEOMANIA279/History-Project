@@ -21,3 +21,32 @@ Route::get('/service', function () {
 Route::get('/blog', function () {
     return view('pages.blog');
 })->name('blog');
+
+Route::get('/detail', function () {
+    return view('pages.detail');
+})->name('detail');
+
+Route::get('/contact', function () {
+    return view('pages.contact');
+})->name('contact');
+
+Route::get('/price', function () {
+    return view('pages.price');
+})->name('price');
+
+Route::get('/feature', function () {
+    return view('pages.feature');
+})->name('feature');
+
+Route::get('/team', function () {
+    return view('pages.team');
+})->name('team');
+
+Route::get('/testimonial', function () {
+    return view('pages.testimonial');
+})->name('testimonial');
+
+Route::get('/quote', function () {
+    return view('pages.quote');
+})->name('quote');
+
