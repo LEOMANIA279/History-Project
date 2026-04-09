@@ -490,3 +490,62 @@ h6,
         margin-bottom: -75px;
     }
 }
+/* Стили для интерактивных зон на карте */
+/* Базовое состояние здания */
+.interactive-zone {
+    fill: transparent;
+    stroke: none;
+    cursor: pointer;
+    pointer-events: all;
+    
+    /* 1. Плавная анимация с эффектом легкой "пружинки" (cubic-bezier) */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* 2. КРИТИЧЕСКИ ВАЖНО ДЛЯ SVG: Заставляет здание увеличиваться из ЕГО центра, а не от края карты */
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Состояние при наведении мышки (эффект взлета и подсветки) */
+.interactive-zone:hover {
+    fill: rgba(0, 123, 255, 0.4); /* Легкий синий оттенок */
+    stroke: white;
+    stroke-width: 3px;
+    
+    /* 3. Увеличиваем на 5% и сдвигаем вверх на 5 пикселей */
+    transform: scale(1.05) translateY(-5px); 
+    
+    /* 4. Добавляем тень под здание (чтобы оно казалось оторванным от земли) и делаем ярче */
+    filter: drop-shadow(0px 15px 10px rgba(0,0,0,0.6)) brightness(1.2);
+}
+
+/* Состояние, когда на здание кликнули (оставляем его "висеть" в воздухе) */
+.interactive-zone.active {
+    fill: rgba(40, 167, 69, 0.5); /* Зеленый оттенок для выбранного */
+    stroke: white;
+    stroke-width: 3px;
+    
+    /* Сохраняем эффект взлета для выбранного здания */
+    transform: scale(1.05) translateY(-5px); 
+    filter: drop-shadow(0px 15px 10px rgba(0,0,0,0.6)) brightness(1.2);
+}
+/* Базовое состояние обертки текста */
+#info-content-wrapper {
+    opacity: 1;
+    transform: translateX(0);
+    /* Те самые 0.3 секунды и ease-in */
+    transition: opacity 0.3s ease-in, transform 0.3s ease-in; 
+}
+
+/* Старая карточка уезжает влево и исчезает */
+.slide-out-left {
+    opacity: 0 !important;
+    transform: translateX(-30px) !important;
+}
+
+/* Новая карточка мгновенно телепортируется направо, чтобы оттуда выехать */
+.slide-prepare-right {
+    transition: none !important; /* ВАЖНО: отключаем анимацию для мгновенного прыжка */
+    opacity: 0 !important;
+    transform: translateX(30px) !important;
+}
