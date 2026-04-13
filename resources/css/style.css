@@ -539,6 +539,10 @@ h6,
     transition: opacity 0.3s ease-in, transform 0.3s ease-in; 
 }
 
+#info-description {
+    text-align: justify;
+}
+
 /* Старая карточка уезжает влево и исчезает */
 .slide-out-left {
     opacity: 0 !important;

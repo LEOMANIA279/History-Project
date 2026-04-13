@@ -50,3 +50,7 @@ Route::get('/quote', function () {
     return view('pages.quote');
 })->name('quote');
 
+Route::get('/buildings/{building}', function (string $building) {
+    return view('pages.building-detail', ['building' => $building]);
+})->name('buildings.detail');
+
