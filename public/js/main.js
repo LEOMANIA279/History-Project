@@ -265,4 +265,75 @@
     });
 })(jQuery);
 
+// ==========================================
+// Галерея фотографий с пагинацией
+// ==========================================
+document.addEventListener('DOMContentLoaded', function() {
+    // Находим элементы галереи на текущей странице
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const paginationContainer = document.getElementById('gallery-pagination');
 
+    // ВАЖНО: Если на этой странице нет галереи, скрипт просто остановится 
+    // и не будет выдавать ошибок в консоль на других страницах сайта.
+    if (galleryItems.length === 0 || !paginationContainer) return;
+
+    // Настройки галереи
+    const itemsPerPage = 4; // Сколько фото показывать на одной странице
+    
+    const totalPages = Math.ceil(galleryItems.length / itemsPerPage);
+    let currentPage = 1;
+
+    function showPage(page) {
+        if (page < 1 || page > totalPages) return;
+        currentPage = page;
+
+        galleryItems.forEach((item, index) => {
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            
+            if (index >= start && index < end) {
+                // Плавное появление (опционально, убираем классы wowjs если они мешают переключению)
+                item.classList.remove('wow', 'slideInUp'); 
+                item.style.animationName = 'none';
+                
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+
+        renderPagination();
+    }
+
+    function renderPagination() {
+        paginationContainer.innerHTML = '';
+
+        if (totalPages <= 1) return;
+
+        // Кнопка "Назад"
+        const prevLi = document.createElement('li');
+        prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+        prevLi.innerHTML = `<a class="page-link rounded-0" href="#" aria-label="Previous"><span aria-hidden="true"><i class="bi bi-arrow-left"></i></span></a>`;
+        prevLi.addEventListener('click', (e) => { e.preventDefault(); showPage(currentPage - 1); });
+        paginationContainer.appendChild(prevLi);
+
+        // Кнопки с цифрами
+        for (let i = 1; i <= totalPages; i++) {
+            const li = document.createElement('li');
+            li.className = `page-item ${i === currentPage ? 'active' : ''}`;
+            li.innerHTML = `<a class="page-link" href="#">${i}</a>`;
+            li.addEventListener('click', (e) => { e.preventDefault(); showPage(i); });
+            paginationContainer.appendChild(li);
+        }
+
+        // Кнопка "Вперед"
+        const nextLi = document.createElement('li');
+        nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+        nextLi.innerHTML = `<a class="page-link rounded-0" href="#" aria-label="Next"><span aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>`;
+        nextLi.addEventListener('click', (e) => { e.preventDefault(); showPage(currentPage + 1); });
+        paginationContainer.appendChild(nextLi);
+    }
+
+    // Запускаем галерею
+    showPage(1);
+});

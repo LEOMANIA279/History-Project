@@ -309,6 +309,8 @@
                         
                         <img src="img/campus-map.png" alt="Campus Map" class="w-100 h-100" style="object-fit: cover; position: absolute; top: 0; left: 0;">
                         
+
+                        // SVG с интерактивными зонами зданий
                         <svg viewBox="0 0 1507 1728" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10;">
 
                             <path id="building-2" 
@@ -366,9 +368,6 @@
                             <path id="building-0" 
                                 class="interactive-zone" 
                                 d="M1025 1362.5L1107 1498L1156 1478.5V1473.5L1231 1443L1238.5 1450L1270.5 1436V1431L1267 1427L1343.5 1395.5L1347.5 1398L1394.5 1378L1396.5 1353.5L1394.5 1346L1396.5 1303.5L1399.5 1299L1312 1164.5L1030.5 1281.5V1290.5H1025L1030.5 1296.5L1028 1301L1030.5 1303.5L1028 1337.5L1025 1341V1362.5Z" />
-
-                            
-
 
                         </svg>
 

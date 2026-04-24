@@ -36,20 +36,25 @@
                 <a href="{{route('about')}}" class="nav-item nav-link {{request()->routeIs('about')? 'active' : ''}}">About</a>
                 <a href="{{route('service')}}" class="nav-item nav-link {{request()->routeIs('service')? 'active' : ''}}">Services</a>
                 <div class="nav-item dropdown">
-                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Blog</a>
-                    <div class="dropdown-menu m-0">
-                        <a href="{{route('blog')}}" class="dropdown-item {{request()->routeIs('blog')? 'active' : ''}}">Blog Grid</a>
-                        <a href="{{route('detail')}}" class="dropdown-item {{request()->routeIs('detail')?'active':''}}">Blog Detail</a>
-                    </div>
-                </div>
-                <div class="nav-item dropdown">
                     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
                     <div class="dropdown-menu m-0">
-                        <a href="{{route('price')}}" class="dropdown-item">Pricing Plan</a>
-                        <a href="{{route('feature')}}" class="dropdown-item">Our features</a>
-                        <a href="{{route('team')}}" class="dropdown-item">Team Members</a>
-                        <a href="{{route('testimonial')}}" class="dropdown-item">Testimonial</a>
-                        <a href="{{route('quote')}}" class="dropdown-item">Free Quote</a>
+                        <a href="{{ route('building.show', 'building-0') }}" class="dropdown-item">building-0</a>
+                        <a href="{{ route('building.show', 'building-1') }}" class="dropdown-item">building-1</a>
+                        <a href="{{ route('building.show', 'building-2') }}" class="dropdown-item">building-2</a>
+                        <a href="{{ route('building.show', 'building-3') }}" class="dropdown-item">building-3</a>
+                        <a href="{{ route('building.show', 'building-4') }}" class="dropdown-item">building-4</a>
+                        <a href="{{ route('building.show', 'building-5') }}" class="dropdown-item">building-5</a>
+                        <a href="{{ route('building.show', 'building-6') }}" class="dropdown-item">building-6</a>
+                        <a href="{{ route('building.show', 'building-7') }}" class="dropdown-item">building-7</a>
+                        <a href="{{ route('building.show', 'building-8') }}" class="dropdown-item">building-8</a>
+                        <a href="{{ route('building.show', 'building-D') }}" class="dropdown-item">building-D</a>
+                        <a href="{{ route('building.show', 'building-9') }}" class="dropdown-item">building-9</a>
+                        <a href="{{ route('building.show', 'building-C') }}" class="dropdown-item">building-C</a>
+                        <a href="{{ route('building.show', 'building-tp') }}" class="dropdown-item">building-tp</a>
+                        <a href="{{ route('building.show', 'building-p') }}" class="dropdown-item">building-p</a>
+
+
+
                     </div>
                 </div>
                 <a href="{{route('contact')}}" class="nav-item nav-link {{request()->routeIs('contact')?'active':''}}">Contact</a>
