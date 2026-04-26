@@ -33,11 +33,11 @@
                 
                 <div class="col-lg-5">
                     <div class="section-title position-relative pb-3 mb-4">
-                        <h2 class="mb-0">{{ $building['title'] }}</h2>
+                        <h2 class="mb-0">{{ $building->title }}</h2>
                     </div>
                     
                     <div class="mb-4 text-muted fs-5">
-                        {!! $building['description'] !!}
+                        {!! $building->description !!}
                     </div>
                     
                     <a href="{{ url('/') }}" class="btn btn-primary py-3 px-5 mt-3 wow zoomIn" data-wow-delay="0.2s">Вернуться к карте</a>
@@ -45,7 +45,7 @@
 
                 <div class="col-lg-7">
                     <div class="row g-4" id="gallery-container">
-                        @foreach($building['images'] as $index => $image)
+                        @foreach($building->images ?? [] as $index => $image)
                             <div class="col-md-6 wow slideInUp gallery-item" data-wow-delay="{{ $index % 2 == 0 ? '0.1s' : '0.3s' }}">
                                 <div class="blog-item bg-light rounded overflow-hidden shadow-sm">
                                     <div class="blog-img position-relative overflow-hidden">
