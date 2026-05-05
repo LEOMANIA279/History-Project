@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Xác nhận tiếp nhận thông tin</title>
+    <title>Информация подтверждена и принята</title>
     <style>
         body {
             font-family: 'Arial', sans-serif;
@@ -59,31 +59,31 @@
             <h1>📧 History Project</h1>
         </div>
         
-        <h2>Xin chào {{ $userName }}!</h2>
+        <h2>Здравствуйте, {{ $userName }}!</h2>
         
-        <p>Cảm ơn bạn đã liên hệ với chúng tôi.</p>
+        <p>Спасибо, что связались с нами.</p>
         
-        <p><strong>Chúng tôi đã nhận được tin nhắn của bạn:</strong></p>
+        <p><strong>Мы получили ваше сообщение:</strong></p>
         
         <div class="message-box">
-            <strong>📝 Nội dung:</strong><br>
+            <strong>📝 Содержание:</strong><br>
             {{ $userMessage }}
         </div>
         
-        <p><strong>📧 Email của bạn:</strong> {{ $userEmail }}</p>
+        <p><strong>📧 Ваш email:</strong> {{ $userEmail }}</p>
         
         <div style="text-align: center; margin: 30px 0;">
-            <div class="btn">✅ Đã tiếp nhận thông tin</div>
+            <div class="btn">✅ Информация принята</div>
         </div>
         
-        <p>Chúng tôi sẽ phản hồi lại bạn trong thời gian sớm nhất (thường trong vòng 24-48 giờ làm việc).</p>
+        <p>Мы ответим вам в ближайшее время (обычно в течение 24–48 рабочих часов).</p>
         
-        <p>Trân trọng,<br>
-        <strong>Đội ngũ History Project</strong></p>
+        <p>С уважением,<br>
+        <strong>Команда History Project</strong></p>
         
         <div class="footer">
-            <p>Email này được gửi tự động từ hệ thống, vui lòng không phản hồi lại email này.</p>
-            <p>&copy; 2024 History Project. Tất cả các quyền được bảo lưu.</p>
+            <p>Это письмо сгенерировано автоматически, пожалуйста, не отвечайте на него.</p>
+            <p>&copy; 2024 History Project. Все права защищены.</p>
         </div>
     </div>
 </body>
