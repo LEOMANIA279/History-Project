@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\BuildingController;
 
 Route::get('/', function () {
     return view('pages.index');
@@ -62,3 +63,5 @@ Route::get('/buildings/{building}', function (string $building) {
 
 Route::post('/send-message', [ContactController::class, 'sendMessage'])->name('send.message');
 Route::get('/messages', [ContactController::class, 'getMessages'])->name('messages.list');
+
+Route::get('/buildings/{id}', [BuildingController::class, 'show'])->name('building.show');
